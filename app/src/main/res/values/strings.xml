@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Dictionary2</string>
+        <string name="word_label">Word</string>
+        <string name="phonetic_label">/fəˈnɛtɪk/</string>
+        <string name="meaning_label">(Nghĩa tiếng Việt của từ)</string>
+        <string name="example_label">Example: This is an example sentence.</string>
+        <string name="status_label">Trạng thái: Chưa học</string>
+        <string name="btn_learned">Đã học</string>
+        <string name="btn_review">Cần ôn lại</string>
+</resources>
+
+

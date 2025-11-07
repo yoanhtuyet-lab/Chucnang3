@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    tools:context=".ui.WordListFragment">
+
+    <!-- 🔍 Thanh tìm kiếm từ -->
+    <androidx.appcompat.widget.SearchView
+        android:id="@+id/searchBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:queryHint="Nhập từ cần tra..."
+        android:iconifiedByDefault="false"
+        android:background="@android:color/white"
+        android:elevation="2dp"
+        android:layout_marginBottom="12dp" />
+
+    <!-- 📊 Thanh tiến độ học tập -->
+    <TextView
+        android:id="@+id/txtProgressTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tiến độ học:"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="10dp"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="@color/purple_500"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/txtProgressValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="0% (0/0 từ)"
+        android:gravity="end"
+        android:textSize="14sp"
+        android:layout_marginBottom="12dp" />
+
+    <!-- 🏷️ Bộ lọc trạng thái từ -->
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chipGroupStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:singleSelection="true">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipNotLearned"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.Chip.Choice"
+            android:text="Chưa học" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipLearning"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.Chip.Choice"
+            android:text="Đang học" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipLearned"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.Chip.Choice"
+            android:text="Đã học" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipReview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.Chip.Choice"
+            android:text="Cần ôn lại" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <!-- 📚 Danh sách từ -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp"
+        tools:listitem="@layout/item_word" />
+
+</LinearLayout>
